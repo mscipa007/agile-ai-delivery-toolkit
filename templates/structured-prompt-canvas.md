@@ -1,27 +1,40 @@
-# Structured Prompt Canvas & Team AI Guardrails
+# Structured Prompt Canvas (3P) & Team AI Guardrails
 
-A lightweight 9-field prompt canvas for Agile Leaders, Scrum Masters, Product Owners, and delivery teams — paired with three non-negotiable guardrails for real team workflows.
+A lightweight 9-field prompt canvas for Agile Leaders, Scrum Masters, Product Owners, and delivery teams — organized around Anthropic AI Fluency's **Product / Process / Performance** Description model and paired with three non-negotiable guardrails for real team workflows.
 
-Start small: you do not need every field for every task. Fill in the core fields first (`Goal`, `Role`, `Context`, `Action`, `Format`) and add constraints as the task gets more repeatable. Once you reuse a prompt more than 3 times, promote it into a versioned `SKILL.md`.
+Start small: fill in the core field in each block first, and add detail as the task becomes repeatable. Once you reuse a prompt more than 3 times a month, promote it into a versioned `SKILL.md`.
 
-## 1. The 9-Field Prompt Canvas
+## 1. The 9-Field Prompt Canvas (Grouped by 3P)
 
+### A. Product Description (WHAT output you want)
 | Field | Prompt Starter | What to Include |
 |---|---|---|
 | **Goal** | `Our goal: I need your help to ...` | The concrete outcome you need (not just the topic). |
-| **Role** | `Your role: Act as an experienced ...` | Domain perspective and level of seniority. |
-| **Context** | `Context: ...` | Real team situation, constraints, sprint metrics, or attached inputs. |
-| **Action** | `Your action: ...` | Clear verb (`Summarize`, `Compare`, `Audit`, `Draft`, `Extract`, `Outline`). |
-| **Audience** | `Audience: This is for ...` | Who reads the output and what they care about (exec, dev team, client). |
-| **Tone** | `Tone: ...` | Direct, neutral, concise, active voice — no marketing fluff. |
+| **Audience** | `Audience: This is for ...` | Who reads the output and what decision they need to make (exec, dev team, client). |
 | **Format** | `Format: Respond as ...` | Exact structure: bullets, table columns, word limit, section order. |
 | **Example** | `Example format: ...` | Paste a previous agenda, status update, or report so AI mirrors your real format. |
+
+### B. Process Description (HOW AI should approach the task)
+| Field | Prompt Starter | What to Include |
+|---|---|---|
+| **Context** | `Context: ...` | Real team situation, constraints, sprint metrics, or attached inputs (anonymized). |
+| **Action** | `Your action: ...` | Clear verb and sequence (`Summarize`, `Compare`, `Audit step-by-step`, `Draft`, `Extract`). |
 | **Do / Don't** | `Do: ... / Don't: ...` | Explicit boundaries (e.g., "Do flag missing data; don't invent metrics or use names"). |
+
+### C. Performance Description (HOW AI should behave with you)
+| Field | Prompt Starter | What to Include |
+|---|---|---|
+| **Role** | `Your role: Act as an experienced ...` | Domain perspective, seniority level, and stance (e.g., skeptical reviewer, not cheerleader). |
+| **Tone & Collaboration** | `Behavior / Tone: ...` | Direct, neutral, concise, active voice; whether AI should ask clarifying questions first or challenge assumptions. |
 
 ### Three Practical Habits That Beat Longer Prompts
 1. **Attach real team inputs:** Sprint metrics, anonymized retro cards, or open action items produce tailored outputs instead of generic advice.
 2. **Show one real format example:** One pasted previous agenda or report beats three paragraphs describing how you want it formatted.
 3. **Iterate once, verify always:** Treat the first output as a rough draft (`Verify, Edit, then Trust`), never as final truth.
+
+### Quick Team Exercise: Bad Prompt Makeover (10 min)
+1. **First 5 min:** Have AI give you 2–3 weak work prompts. Rewrite each using **Product, Process, and Performance** — especially the *Performance* line (e.g., "challenge weak assumptions before drafting").
+2. **Next 5 min (swap roles):** Give AI one weak prompt from your own week and ask it to upgrade it via 3P. Notice which missing facts AI had to guess — add those up front next time.
 
 ---
 
