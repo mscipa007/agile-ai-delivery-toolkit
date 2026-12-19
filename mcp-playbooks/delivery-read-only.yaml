@@ -1,0 +1,51 @@
+# Example Declarative MCP Playbook: Delivery Read-Only Mode
+# Purpose: Allow an AI assistant to analyze sprint health, dependencies, and PR status
+#          WITHOUT any write, delete, or comment permissions on production trackers.
+# Security: Replace <PLACEHOLDER> values via local environment variables. Never commit secrets.
+
+playbooks:
+  - id: delivery-read-only
+    name: Delivery Status & Dependency Analysis (Read-Only)
+    description: >
+      Scoped read-only MCP profile for Scrum Masters and Delivery Managers preparing
+      release dependency plans, sprint summaries, and scope-creep checks.
+    prompts:
+      - name: release-dependency-check
+        title: Release Dependency & Risk Summary
+        body: >
+          Inspect open issues, blockers, and recent pull requests for the current release.
+          Output a structured dependency table (Item, Owner Team, Blocker, Target Date, Risk).
+          Do not propose direct edits; flag missing owners or stale dates as N/A.
+
+    servers:
+      - name: github
+        type: http
+        url: https://api.githubcopilot.com/mcp/
+        headers:
+          Authorization: "Bearer ${GITHUB_READONLY_TOKEN}"
+        disabled: false
+        # Explicit allow-list: zero write/merge/delete tools exposed to the model
+        tools:
+          include:
+            - list_commits
+            - search_pull_requests
+            - list_issues
+            - get_latest_release
+        prompts:
+          include: []
+
+      - name: jira-confluence-readonly
+        type: http
+        url: "${ATLASSIAN_MCP_ENDPOINT}"
+        headers:
+          Authorization: "Bearer ${ATLASSIAN_READONLY_TOKEN}"
+        disabled: false
+        # Strict read-only filter for enterprise delivery governance
+        tools:
+          include:
+            - search_jira_issues
+            - get_jira_issue
+            - search_confluence_pages
+            - get_confluence_page
+        prompts:
+          include: []

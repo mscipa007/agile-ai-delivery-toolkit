@@ -1,0 +1,31 @@
+# Example Declarative MCP Playbook: Research & Documentation Mode
+# Purpose: Keep agent context lean and auditable when preparing talks, study notes, or client briefs.
+# Security: Replace <PLACEHOLDER> values via local environment variables. Never commit secrets.
+
+playbooks:
+  - id: research-and-docs
+    name: Scoped Research & Documentation
+    description: >
+      Minimal MCP toolset for reading source repositories and drafting structured notes,
+      without exposing email, calendar, or production deployment tools.
+    prompts:
+      - name: verified-study-brief
+        title: Verified Source Brief
+        body: >
+          Summarize the target repository or specification with explicit source URLs,
+          exact version/date metadata, and a short section separating verified facts
+          from practical adoption notes.
+
+    servers:
+      - name: github-docs
+        type: http
+        url: https://api.githubcopilot.com/mcp/
+        headers:
+          Authorization: "Bearer ${GITHUB_READONLY_TOKEN}"
+        disabled: false
+        tools:
+          include:
+            - get_file_contents
+            - search_repositories
+        prompts:
+          include: []
