@@ -21,7 +21,11 @@ agile-ai-delivery-toolkit/
 ├── skills/
 │   ├── first-reader-deck/SKILL.md        # Simulates 3 cold readers (Exec, EM, SM) on talks, posts & chapters — never rewrites
 │   ├── claim-notary/SKILL.md             # Enforces "no receipt, no stat" on numbers, benchmarks & freshness checks
-│   └── epic-delegation-planner/SKILL.md  # 15-min team ritual: Problem -> Platform -> Task Delegation
+│   ├── epic-delegation-planner/SKILL.md  # 15-min team ritual: Problem -> Platform -> Task Delegation
+│   ├── retro-pattern-synthesizer/SKILL.md # Synthesizes anonymized multi-sprint retros into system actions (no individual blame)
+│   └── meeting-notes-auditor/SKILL.md    # 5-step "Verify, Edit, then Trust" audit before sharing AI meeting recaps
+├── templates/
+│   └── structured-prompt-canvas.md       # 9-field prompt canvas + 3 non-negotiable team AI guardrails
 ├── mcp-playbooks/
 │   ├── delivery-read-only.yaml           # Least-privilege read-only JIRA + Confluence + GitHub MCP playbook
 │   └── research-and-docs.yaml            # Scoped research & documentation MCP playbook
@@ -36,6 +40,8 @@ Copy any folder from `skills/` into your project's skills directory (for example
 - *"Run first-reader-deck on my keynote draft."*
 - *"Verify every number in this slide deck with claim-notary."*
 - *"Run epic-delegation-planner before we start Q2 release planning."*
+- *"Run retro-pattern-synthesizer on these anonymized notes from the last 3 sprints."*
+- *"Audit this AI meeting summary with meeting-notes-auditor before I post it."*
 
 ### Using an MCP playbook
 The YAML templates in `mcp-playbooks/` follow a declarative MCP playbook pattern (compatible with local MCP managers such as [Director](https://github.com/director-run/director)). Replace placeholder environment variables with your own credentials locally — never commit real tokens.
@@ -45,6 +51,7 @@ The YAML templates in `mcp-playbooks/` follow a declarative MCP playbook pattern
 - Agent skill design patterns (`First Reader` and `Notary` concepts) inspired by [Shubhamsaboo/awesome-llm-apps](https://github.com/Shubhamsaboo/awesome-llm-apps) (Apache-2.0).
 - Declarative MCP playbook structure inspired by [director-run/director](https://github.com/director-run/director).
 - Delegation framework grounded in Anthropic's *AI Fluency: Framework & Foundations* (4D Framework: Delegation, Description, Discernment, Diligence).
+- Meeting verification and prompt-canvas workflows informed by Scrum Alliance's *AI for Scrum Masters* combined with enterprise EU AI Act & psychological-safety guardrails.
 
 ## License & Author
 
