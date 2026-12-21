@@ -40,3 +40,10 @@ Review the raw summary (and transcript excerpt, if available) against five check
 ## Core Rule
 
 Never invent missing decisions, owners, or deadlines. Leave an explicit placeholder so the human facilitator fills it in 30 seconds instead of letting a hallucinated commitment circulate.
+
+## 3P Discernment Lens (AI Fluency)
+
+Use the three Discernment checks when reviewing any AI recap (especially in domains where confident wording hides subtle gaps):
+- **Product Discernment:** Are facts, dates, owners, and numbers accurate and appropriate for the audience?
+- **Process Discernment:** Did the summary preserve the actual reasoning and trade-offs from the meeting without skipping caveats?
+- **Performance Discernment:** Did AI stay neutral, concise, and free of speculative judgments about participants?
