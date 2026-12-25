@@ -1,0 +1,7 @@
+issue_key,category,team_estimate_sp,external_dependency,summary
+DEMO-201,frontend,3,no,Add export-to-CSV button on sprint report view
+DEMO-202,integration,3,yes,Consume partner settlement webhook v2 events
+DEMO-203,backend-api,8,yes,Refactor multi-currency ledger reconciliation job
+DEMO-204,data,3,no,Add weekly cycle-time percentile snapshot table
+DEMO-205,frontend,2,no,Fix date-picker locale formatting for DE/EN
+DEMO-206,integration,5,yes,Integrate external e-signature status polling

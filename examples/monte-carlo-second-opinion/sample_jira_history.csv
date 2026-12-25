@@ -1,0 +1,28 @@
+issue_key,sprint,category,story_points,cycle_time_days,scope_changed,blocked_days,summary
+DEMO-101,Sprint 1,frontend,2,2.0,no,0,Update checkout button states
+DEMO-102,Sprint 1,backend-api,5,5.5,no,1,Add pagination to transactions endpoint
+DEMO-103,Sprint 1,integration,3,9.0,yes,3,Sync billing webhooks with payment provider
+DEMO-104,Sprint 1,data,3,4.0,no,0,Export monthly usage CSV report
+DEMO-105,Sprint 2,frontend,3,3.0,no,0,Add keyboard navigation to filter bar
+DEMO-106,Sprint 2,backend-api,3,3.5,no,0,Validate idempotency key on create order
+DEMO-107,Sprint 2,integration,5,11.5,yes,4,Connect external KYC status callback
+DEMO-108,Sprint 2,frontend,2,1.5,no,0,Fix empty-state copy on dashboard
+DEMO-109,Sprint 2,data,5,6.5,no,1,Build weekly cohort retention query
+DEMO-110,Sprint 3,backend-api,5,6.0,no,1,Rate limit public webhook endpoint
+DEMO-111,Sprint 3,frontend,3,2.5,no,0,Add inline validation to profile form
+DEMO-112,Sprint 3,integration,3,8.5,yes,2,Map partner tax-ID error codes
+DEMO-113,Sprint 4,data,2,2.5,no,0,Add index to invoice lookup table
+DEMO-114,Sprint 4,frontend,5,4.5,no,0,Redesign notification preferences modal
+DEMO-115,Sprint 4,backend-api,8,10.5,yes,2,Migrate session store to Redis cluster
+DEMO-116,Sprint 4,frontend,2,2.0,no,0,Improve mobile spacing on summary cards
+DEMO-117,Sprint 4,data,3,3.5,no,0,Automate nightly anomaly summary query
+DEMO-127,Sprint 4,frontend,2,1.5,no,0,Fix currency symbol alignment in invoice header
+DEMO-118,Sprint 5,backend-api,3,3.0,no,0,Add healthcheck probe for worker queue
+DEMO-119,Sprint 5,integration,5,10.0,yes,3,Handle partner OAuth token rotation
+DEMO-120,Sprint 5,frontend,3,3.0,no,0,Add dark-mode contrast fixes on tables
+DEMO-121,Sprint 5,backend-api,5,5.0,no,0,Add audit event payload schema check
+DEMO-122,Sprint 5,data,3,4.5,no,1,Backfill historical refund timestamps
+DEMO-123,Sprint 6,frontend,2,2.0,no,0,Adjust tooltip delay on metric cards
+DEMO-124,Sprint 6,integration,3,7.5,no,2,Retry failed partner invoice webhooks
+DEMO-125,Sprint 6,backend-api,5,6.5,yes,1,Support partial refund split lines
+DEMO-126,Sprint 6,data,5,5.5,no,0,Add latency percentiles to delivery view
