@@ -65,6 +65,7 @@ templates/multi-agent-team-starter/
 ├── README.md                       # This architecture guide & quickstart
 ├── AGENTS.md.template              # Shared team constitution (copy to repo root as AGENTS.md)
 ├── AUTOMATIONS.md.template         # Recurring schedule prompts & dual-model swarm recipe
+├── CALIBRATION-GUIDE.md            # Generalized pre-training tips, sample prompts & resource categories
 ├── builder-decisions.md.template   # Copy to .agents/memory/builder-decisions.md
 └── agents/
     ├── builder-ludo.md             # Full-stack builder, visual QA & security self-check
@@ -100,3 +101,5 @@ Before trusting the team with live deliverables, calibrate it on **one controlle
 1. Ask **Builder** to update the draft and return its 5-point Handoff.
 2. Run **Auditor** on the updated draft (read-only). Confirm it returns `FIX` with exact quotes and replacements — and never edits the file.
 3. Tighten `AGENTS.md` once based on anything it missed, then run your normal workflow.
+
+For role-by-role material types, ready-to-use calibration prompts, and recommended public resource categories, see [CALIBRATION-GUIDE.md](CALIBRATION-GUIDE.md).
