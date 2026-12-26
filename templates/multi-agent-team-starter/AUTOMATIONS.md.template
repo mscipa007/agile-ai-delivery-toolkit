@@ -1,0 +1,53 @@
+# Recurring Automations & Cross-Model Swarm Templates
+
+Run your agents manually for at least one week before turning on recurring schedules. Always execute a supervised test run first so background automations receive only minimal, scoped permissions.
+
+---
+
+## 1. Tech Radar — Every Two Weeks (Builder · Read-Only Review)
+
+```text
+Run a read-only Tech Radar (every two weeks; do not modify files or push).
+Inspect our active repositories and read `AGENTS.md` plus `.agents/memory/builder-decisions.md`.
+Return a concise 5-point report:
+1. Performance, UX & accessibility bottlenecks.
+2. Technical debt and build hygiene improvements.
+3. Relevant API, framework, or AI tool changes from the last 6 months.
+4. Security & privacy hygiene (secrets scan, least-privilege permissions, public-repo boundaries).
+5. Top 1–2 high-impact improvement proposals for human approval.
+```
+
+## 2. Independent Project Audit — Every Two Weeks (Auditor · Strictly Read-Only)
+
+```text
+Run a strictly read-only audit (every two weeks) across our public and portfolio deliverables.
+Read `AGENTS.md` and check live copy, documentation, and public repos for:
+- Natural language quality and consistency
+- Privacy boundaries and zero secret leakage
+- Factual accuracy and 6-month freshness on AI tools/benchmarks
+Return your 5-point PASS/FIX report.
+```
+
+## 3. Weekly Market Scout (Strategist · Draft-Only)
+
+```text
+Run a weekly market scan (do not apply, send messages, or push).
+Read `AGENTS.md` and our target profile. Search direct ATS boards (Greenhouse, Ashby, Lever, Workday) and regional boards for fresh roles posted in the last 3–7 days.
+Apply our hard filters and 4.0/5.0 threshold. Return:
+1. Search scope and excluded listings.
+2. Top 3–5 verified roles (direct ATS link, freshness, comp estimate, 1–5 score, match & gaps).
+3. Recommended next step per role (tailored application vs. direct outreach).
+4. Draft Role Fit Brief inputs and tracker rows.
+5. Handoff checklist for the Read-Only Auditor.
+```
+
+## 4. Dual-Model Swarm Pattern (Large Tasks)
+
+The snippet below uses Antigravity's `/swarm` syntax; adapt it to your runtime's multi-agent command.
+
+```text
+/swarm [task summary] — Split work across two specialists:
+- builder-ludo (Gemini): implement the feature, run tests/builds, capture desktop (1440 px) and mobile (390 px) renders, and post a 5-point Handoff.
+- auditor-david (Claude): perform an independent read-only audit of the Builder's output and return PASS/FIX with concrete edits.
+Do not push or publish externally until I give final approval.
+```

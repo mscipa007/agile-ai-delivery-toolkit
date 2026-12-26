@@ -28,7 +28,8 @@ agile-ai-delivery-toolkit/
 ├── examples/
 │   └── monte-carlo-second-opinion/             # Zero-dependency Python 3 Monte Carlo + Second Opinion script over demo Jira CSVs
 ├── templates/
-│   └── structured-prompt-canvas.md             # 9-field prompt canvas + 3 non-negotiable team AI guardrails
+│   ├── structured-prompt-canvas.md             # 9-field prompt canvas + 3 non-negotiable team AI guardrails
+│   └── multi-agent-team-starter/               # 3-agent maker-checker-scout blueprint (AGENTS.md, Builder/Scout/Auditor templates, automations)
 ├── mcp-playbooks/
 │   ├── delivery-read-only.yaml                 # Least-privilege read-only JIRA + Confluence + GitHub MCP playbook
 │   ├── research-and-docs.yaml                  # Scoped research & documentation MCP playbook
@@ -48,6 +49,9 @@ Copy any folder from `skills/` into your project's skills directory (for example
 - *"Audit this AI meeting summary with meeting-notes-auditor before I post it."*
 - *"Run sprint-estimate-second-opinion on our last 6 sprints and Sprint 7 candidates."*
 
+### Setting up a 3-agent team (`templates/multi-agent-team-starter/`)
+Start with [templates/multi-agent-team-starter/README.md](templates/multi-agent-team-starter/README.md) to copy `AGENTS.md.template`, three role definitions (Builder, Strategist/Scout, Strictly Read-Only Auditor), and recurring automation prompts into your own repository in ~15 minutes.
+
 ### Running the Monte Carlo + Second Opinion demo (Python 3, no dependencies)
 ```bash
 python3 examples/monte-carlo-second-opinion/forecast_and_second_opinion.py
@@ -61,6 +65,7 @@ The YAML templates in `mcp-playbooks/` follow a declarative MCP playbook pattern
 
 - Agent skill design patterns (`First Reader` and `Notary` concepts) inspired by [Shubhamsaboo/awesome-llm-apps](https://github.com/Shubhamsaboo/awesome-llm-apps) (Apache-2.0).
 - Declarative MCP playbook structure inspired by [director-run/director](https://github.com/director-run/director).
+- Career evaluation rubric (4.0/5.0 filter, A–G analysis, STAR+R prep) inspired by [career-ops-hq/career-ops](https://github.com/career-ops-hq/career-ops) (MIT).
 - Delegation framework grounded in Anthropic's *AI Fluency: Framework & Foundations* (4D Framework: Delegation, Description, Discernment, Diligence).
 - Meeting verification, estimation second-opinion, and prompt-canvas workflows informed by Scrum Alliance's *AI for Scrum Masters* combined with enterprise EU AI Act (Art. 4 & Art. 5) & psychological-safety guardrails.
 

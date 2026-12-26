@@ -1,0 +1,20 @@
+# Builder Decisions & Project Memory (builder-decisions.md)
+
+Copy this file to `.agents/memory/builder-decisions.md` in your workspace. The Builder reads it before non-trivial work and appends 1–2 concise lines whenever an architectural choice or pitfall is discovered.
+
+## 1. Repository & Remote Map
+
+| Repository | Local Path | Visibility | Push Rule |
+|---|---|---|---|
+| `owner/private-notes` | `/path/to/private-notes` | Private | Ask before pushing |
+| `owner/public-toolkit` | `/path/to/public-toolkit` | Public | Edit only in this standalone clone; never commit secrets or confidential names |
+
+## 2. Verified Build & Test Commands
+
+- Syntax check: `node --check <file>.js` / `python3 -m py_compile <file>.py`
+- Tests / build: `<add your exact test and build commands here>`
+- Visual QA: render and inspect both desktop (`1440 px`) and mobile (`390 px`) before handoff.
+
+## 3. Architectural Decisions & Known Pitfalls
+
+- `YYYY-MM-DD`: Short decision title — why it was chosen and what to watch out for next time.
