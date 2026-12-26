@@ -1,6 +1,7 @@
 # Example Declarative MCP Playbook: Research & Documentation Mode
 # Purpose: Keep agent context lean and auditable when preparing talks, study notes, or client briefs.
-# Security: Replace <PLACEHOLDER> values via local environment variables. Never commit secrets.
+# Security: Replace ${...} placeholders via local environment variables. Never commit secrets.
+#           For production OAuth 2.1 / stateless MCP 2026-07-28 guidance, see ./SECURITY-CHECKLIST.md.
 
 playbooks:
   - id: research-and-docs

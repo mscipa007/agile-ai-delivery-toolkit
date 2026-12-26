@@ -1,7 +1,8 @@
 # Example Declarative MCP Playbook: Delivery Read-Only Mode
 # Purpose: Allow an AI assistant to analyze sprint health, dependencies, and PR status
 #          WITHOUT any write, delete, or comment permissions on production trackers.
-# Security: Replace <PLACEHOLDER> values via local environment variables. Never commit secrets.
+# Security: Replace ${...} placeholders via local environment variables. Never commit secrets.
+#           For production OAuth 2.1 / stateless MCP 2026-07-28 guidance, see ./SECURITY-CHECKLIST.md.
 
 playbooks:
   - id: delivery-read-only

@@ -31,7 +31,8 @@ agile-ai-delivery-toolkit/
 │   └── structured-prompt-canvas.md             # 9-field prompt canvas + 3 non-negotiable team AI guardrails
 ├── mcp-playbooks/
 │   ├── delivery-read-only.yaml                 # Least-privilege read-only JIRA + Confluence + GitHub MCP playbook
-│   └── research-and-docs.yaml                  # Scoped research & documentation MCP playbook
+│   ├── research-and-docs.yaml                  # Scoped research & documentation MCP playbook
+│   └── SECURITY-CHECKLIST.md                   # MCP 2026-07-28 stateless & OAuth 2.1 security checklist
 └── docs/
     └── why-tool-filtering-matters.md           # Tool filtering, 5-point AI tool selection filter & EU AI Act Art. 5 boundary
 ```
