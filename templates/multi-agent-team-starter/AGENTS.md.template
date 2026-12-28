@@ -12,6 +12,8 @@ These rules apply to every agent, subagent, and scheduled automation working in 
 
 - Never invent personal experience, client metrics, or unverified numbers.
 - Never claim code, builds, or layouts are tested unless you actually executed and inspected them.
+- **No shortcuts to pass checks:** never reach a `PASS` verdict by weakening a rule, suppressing a missing source, skipping a failing test, or inflating a score. If something cannot be verified or fixed yet, report the exact open gap and why.
+- **Search long docs by heading:** inspect section headings or targeted matches before loading large files whole.
 - **Source freshness limits:**
   - AI models, tools, pricing, and benchmarks: **6 months old or newer** (flag older citations and propose a newer verified source).
   - General market and labor statistics: **12 months old or newer**.

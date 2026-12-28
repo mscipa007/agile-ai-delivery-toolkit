@@ -55,6 +55,7 @@ Instead of heavy orchestration frameworks or custom servers, this setup uses **p
 3. **Structured handoffs instead of vague chats:** Every build task ends with a mandatory 5-point Handoff (what changed, what commands actually ran, what was NOT verified, what the auditor should inspect, and 1–2 optional improvements).
 4. **File-based project memory:** A tiny Markdown decision log (`.agents/memory/builder-decisions.md`) records repo boundaries, build commands, and past pitfalls so fresh sessions stop repeating the same mistakes.
 5. **Human-in-the-loop on every external action:** No agent ever auto-publishes, auto-pushes to production, or auto-applies to jobs. Automations run in read-only or draft-only mode and hand decisions back to the human.
+6. **Single-source rules, anti-shortcut guardrails & context discipline:** Pair `AGENTS.md` with a one-line `CLAUDE.md` (`@AGENTS.md`) so multiple coding tools share one constitution without drift, forbid agents from passing checks by weakening criteria, omitting missing sources, or skipping visual checks on rendered graphics, and search long docs by heading first instead of loading entire files.
 
 ---
 
@@ -64,6 +65,7 @@ Instead of heavy orchestration frameworks or custom servers, this setup uses **p
 templates/multi-agent-team-starter/
 ├── README.md                       # This architecture guide & quickstart
 ├── AGENTS.md.template              # Shared team constitution (copy to repo root as AGENTS.md)
+├── CLAUDE.md.template              # One-line pointer (@AGENTS.md) for Claude Code (copy as CLAUDE.md)
 ├── AUTOMATIONS.md.template         # Recurring schedule prompts & dual-model swarm recipe
 ├── CALIBRATION-GUIDE.md            # Generalized pre-training tips, sample prompts & resource categories
 ├── builder-decisions.md.template   # Copy to .agents/memory/builder-decisions.md
@@ -77,7 +79,7 @@ templates/multi-agent-team-starter/
 
 ## 15-minute quickstart
 
-1. **Copy the constitution:** copy `AGENTS.md.template` to your workspace root as `AGENTS.md` and customize your privacy rules, tone, and approval gates.
+1. **Copy the constitution:** copy `AGENTS.md.template` to your workspace root as `AGENTS.md` (and `CLAUDE.md.template` as `CLAUDE.md` so tools share one file) and customize your privacy rules, tone, and approval gates.
 2. **Install the agents:** copy `agents/*.md` into your project's `.agents/agents/` folder (or equivalent custom agent directory in your CLI/IDE) and tailor the profile details to your own domain.
 3. **Create a memory file:** copy `builder-decisions.md.template` to `.agents/memory/builder-decisions.md` and fill in your repo paths, build/test commands, and known gotchas.
 4. **Assign different model families explicitly:** setting `model: pro` in YAML only picks a tier — choose the actual model family in your client (for example, Gemini for Builder/Scout and Claude for Auditor).
