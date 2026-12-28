@@ -1,0 +1,21 @@
+# Review Guide (REVIEW.md)
+
+A short, scannable checklist for the Read-Only Auditor (`auditor-david`) and human reviewers. Keep full policies in `AGENTS.md` and list only the concrete checks that should block or slow down a change here.
+
+*Pattern adapted from [MCPJam/inspector](https://github.com/MCPJam/inspector)'s `REVIEW.md`.*
+
+## Block the PR / Release
+
+- **Secrets or confidential data:** API keys, bearer tokens, passwords, unredacted personal data, or confidential client/employer names on public surfaces.
+- **Unverified claims or missing sources:** invented metrics, claiming tests/builds passed without running them, or citing AI tools/models/benchmarks older than **6 months** without flagging staleness.
+- **Shortcuts to `PASS`:** weakened tests, narrowed audit scope, suppressed missing sources, or rounded-up rubric scores.
+- **Broken headline-to-body coherence or uninspected visuals:** dangling connectors (`So`, `That's why`, `Because`) left behind after editing a headline/slogan, or issuing a final `PASS` on a post/slide/PDF without inspecting the rendered visual (`PNG`/`HTML`).
+- **Prompt-only security boundaries:** relying on "read-only" in a prompt instead of server-side permissions, least-privilege tokens, and disabled mutation/expose tools.
+- **EU AI Act red lines (where applicable):** workplace emotion recognition (Art. 5) or automated individual performance scoring (high-risk HR under Annex III).
+
+## Look Closely
+
+- **External MCP & AI dependencies:** recent commit activity (< 6 months), exact license terms (check for GPL/copyleft or subfolder exceptions), and verified `tools.include` allow-lists (inspect live locally via `npx @mcpjam/inspector@latest` rather than trusting README descriptions).
+- **Links & leftovers:** dead links, staging-only references, forgotten `Draft` badges, or unpushed public repo changes referenced in external posts.
+- **Visual & typographic polish:** desktop (`1440 px`) and mobile (`390 px`) overflow, orphan lines, split hyphenated words, WCAG AA contrast, and consistent heading rules (no trailing periods).
+- **Language quality:** generic AI filler phrasing, inconsistent US/UK spelling, or awkward literal translations in bilingual content.

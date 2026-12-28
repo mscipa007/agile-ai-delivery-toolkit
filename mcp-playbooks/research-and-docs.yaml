@@ -30,3 +30,24 @@ playbooks:
             - search_repositories
         prompts:
           include: []
+
+      # Optional: up-to-date library documentation (disabled by default to keep context lean).
+      # Before enabling:
+      # 1. Inspect the server's exact read-only tool names locally with `npx @mcpjam/inspector@latest`
+      #    and replace the placeholder list below — never leave `tools.include` unrestricted.
+      # 2. Treat external docs as untrusted input (indirect prompt injection risk).
+      # 3. Avoid sending confidential internal stack queries to a hosted docs endpoint.
+      # 4. Prefer OAuth/short-lived auth over static `${CONTEXT7_API_KEY}` for shared setups.
+      - name: context7-docs
+        type: http
+        url: https://mcp.context7.com/mcp
+        headers:
+          Authorization: "Bearer ${CONTEXT7_API_KEY}"
+        disabled: true
+        tools:
+          include:
+            - resolve-library-id
+            - get-library-docs
+        prompts:
+          include: []
+

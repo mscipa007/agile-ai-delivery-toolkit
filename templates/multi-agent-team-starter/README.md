@@ -66,6 +66,7 @@ templates/multi-agent-team-starter/
 ├── README.md                       # This architecture guide & quickstart
 ├── AGENTS.md.template              # Shared team constitution (copy to repo root as AGENTS.md)
 ├── CLAUDE.md.template              # One-line pointer (@AGENTS.md) for Claude Code (copy as CLAUDE.md)
+├── REVIEW.md.template              # Scannable Block vs. Look Closely checklist for Auditor/PR review
 ├── AUTOMATIONS.md.template         # Recurring schedule prompts & dual-model swarm recipe
 ├── CALIBRATION-GUIDE.md            # Generalized pre-training tips, sample prompts & resource categories
 ├── builder-decisions.md.template   # Copy to .agents/memory/builder-decisions.md
@@ -79,7 +80,7 @@ templates/multi-agent-team-starter/
 
 ## 15-minute quickstart
 
-1. **Copy the constitution:** copy `AGENTS.md.template` to your workspace root as `AGENTS.md` (and `CLAUDE.md.template` as `CLAUDE.md` so tools share one file) and customize your privacy rules, tone, and approval gates.
+1. **Copy the constitution:** copy `AGENTS.md.template` to your workspace root as `AGENTS.md`, `CLAUDE.md.template` as `CLAUDE.md` (single shared file across tools), and `REVIEW.md.template` as `REVIEW.md` (fast blocker checklist), then customize your privacy rules, tone, and approval gates.
 2. **Install the agents:** copy `agents/*.md` into your project's `.agents/agents/` folder (or equivalent custom agent directory in your CLI/IDE) and tailor the profile details to your own domain.
 3. **Create a memory file:** copy `builder-decisions.md.template` to `.agents/memory/builder-decisions.md` and fill in your repo paths, build/test commands, and known gotchas.
 4. **Assign different model families explicitly:** setting `model: pro` in YAML only picks a tier — choose the actual model family in your client (for example, Gemini for Builder/Scout and Claude for Auditor).

@@ -59,3 +59,6 @@ When building each agent's own playbook (`SKILL.md` or reference folder), curate
 - **For Auditor:** plain-language style guides (e.g., GOV.UK style principles for English, national orthographic rules for your local language), current AI/data regulations relevant to your region (e.g., EU AI Act), and primary statistical sources for any recurring numbers. Ready-to-use in this repo: [why-tool-filtering-matters.md](../../docs/why-tool-filtering-matters.md).
 
 Re-check AI-related links every **6 months** during your scheduled Tech Radar or Audit run and replace anything stale.
+
+> **Tooling note (keep it lean):** On small repos, scripts, and Markdown docs, targeted file reading and grep are faster and more reliable than running a semantic LSP MCP server (such as Serena). Add LSP-backed retrieval only when working across large, multi-module codebases — and avoid enabling a second built-in memory store alongside your Git-tracked `builder-decisions.md` so the team keeps one source of truth.
+
