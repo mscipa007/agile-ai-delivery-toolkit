@@ -18,7 +18,7 @@ During Sprint Planning, teams routinely fall into optimism bias (planning fallac
 ## Hard Guardrails (Non-Negotiable)
 - **Never override the team:** Present flags as questions and evidence alongside the team's estimate, never as a replacement commitment.
 - **Explainable AI only:** Every risk flag MUST cite the exact historical baseline (median / P85 cycle time, past scope-creep frequency, or dependency signal) that triggered it. No black-box scores.
-- **No individual scoring:** Strip or ignore assignee names. Analyse work-item categories, dependencies, and system bottlenecks — never individual developer speed or sentiment (aligned with psychological safety and EU AI Act Art. 5 / HR high-risk boundaries).
+- **No individual scoring:** Strip or ignore assignee names. Analyze work-item categories, dependencies, and system bottlenecks — never individual developer speed or sentiment (aligned with psychological safety and EU AI Act Art. 5 / HR high-risk boundaries).
 - **Challenge confirmation bias:** Explicitly state one reason why a flagged item might actually be *smaller* than history suggests (e.g., reusable component already built), so the team weighs both sides.
 
 ## Workflow

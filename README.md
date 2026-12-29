@@ -28,7 +28,9 @@ agile-ai-delivery-toolkit/
 ├── examples/
 │   └── monte-carlo-second-opinion/             # Zero-dependency Python 3 Monte Carlo + Second Opinion script over demo Jira CSVs
 ├── templates/
-│   ├── structured-prompt-canvas.md             # 9-field prompt canvas + 3 non-negotiable team AI guardrails
+│   ├── structured-prompt-canvas.md             # 9-field 3P prompt canvas, 4-step Action Sequencing, 2-turn Stress-Test & EU AI Act guardrails
+│   ├── agile-prompt-sandbox.md                 # 3 anonymized practice scenarios (Retro, Planning Second Opinion, Spot-the-Hallucination drill)
+│   ├── personal-ai-policy-and-diligence.md     # Personal AI Policy template, 3 Diligence pillars & 4 copy-ready Diligence Statements
 │   └── multi-agent-team-starter/               # 3-agent maker-checker-scout blueprint (AGENTS.md, Builder/Scout/Auditor templates, automations)
 ├── mcp-playbooks/
 │   ├── delivery-read-only.yaml                 # Least-privilege read-only JIRA + Confluence + GitHub MCP playbook
@@ -49,6 +51,11 @@ Copy any folder from `skills/` into your project's skills directory (for example
 - *"Audit this AI meeting summary with meeting-notes-auditor before I post it."*
 - *"Run sprint-estimate-second-opinion on our last 6 sprints and Sprint 7 candidates."*
 
+### Using the 3P Canvas, Sandbox & Personal AI Policy
+- Repeatable team prompts (3P fields, 4-step Action Sequencing, two-turn Stress-Test, numerical checks): [templates/structured-prompt-canvas.md](templates/structured-prompt-canvas.md)
+- 30-minute anonymized team practice scenarios (Retro, Planning Second Opinion, Spot-the-Hallucination): [templates/agile-prompt-sandbox.md](templates/agile-prompt-sandbox.md)
+- Customizable Personal AI Policy & copy-ready Diligence Statements: [templates/personal-ai-policy-and-diligence.md](templates/personal-ai-policy-and-diligence.md)
+
 ### Setting up a 3-agent team (`templates/multi-agent-team-starter/`)
 Start with [templates/multi-agent-team-starter/README.md](templates/multi-agent-team-starter/README.md) to copy `AGENTS.md.template`, three role definitions (Builder, Strategist/Scout, Strictly Read-Only Auditor), and recurring automation prompts into your own repository in ~15 minutes.
 
@@ -66,8 +73,12 @@ The YAML templates in `mcp-playbooks/` follow a declarative MCP playbook pattern
 - Agent skill design patterns (`First Reader` and `Notary` concepts) inspired by [Shubhamsaboo/awesome-llm-apps](https://github.com/Shubhamsaboo/awesome-llm-apps) (Apache-2.0).
 - Declarative MCP playbook structure inspired by [director-run/director](https://github.com/director-run/director).
 - Career evaluation rubric (4.0/5.0 filter, A–G analysis, STAR+R prep) inspired by [career-ops-hq/career-ops](https://github.com/career-ops-hq/career-ops) (MIT).
-- Delegation framework grounded in Anthropic's *AI Fluency: Framework & Foundations* (4D Framework: Delegation, Description, Discernment, Diligence).
-- Meeting verification, estimation second-opinion, and prompt-canvas workflows informed by Scrum Alliance's *AI for Scrum Masters* combined with enterprise EU AI Act (Art. 4 & Art. 5) & psychological-safety guardrails.
+- Delegation and Diligence frameworks grounded in Anthropic's *AI Fluency: Framework & Foundations* (4D Framework: Delegation, Description, Discernment, Diligence).
+- Meeting verification, estimation second-opinion, and prompt-canvas workflows informed by Scrum Alliance's *AI for Scrum Masters* combined with enterprise EU AI Act (Art. 4, Art. 5, Art. 50, and Annex III) and psychological-safety guardrails.
+
+## AI Diligence Statement
+
+In developing this repository, I collaborated with multi-model AI assistants (Google Gemini and Anthropic Claude) using separate creation and strictly read-only audit roles for scaffolding, documentation, and verification checks. All architectural decisions, domain guardrails, and test runs were executed and reviewed manually; no confidential employer data or third-party personal data was shared with AI tools. I maintain full responsibility for the content, accuracy, and licensing of this toolkit.
 
 ## License & Author
 
