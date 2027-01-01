@@ -1,6 +1,6 @@
 # Review Guide (REVIEW.md)
 
-A short, scannable checklist for the Read-Only Auditor (`read-only-auditor`) and human reviewers. Keep full policies in `AGENTS.md` and list only the concrete checks that should block or slow down a change here.
+A short, scannable checklist for the Read-Only Auditor (`auditor-david`) and human reviewers. Keep full policies in `AGENTS.md` and list only the concrete checks that should block or slow down a change here.
 
 *Pattern adapted from [MCPJam/inspector](https://github.com/MCPJam/inspector)'s `REVIEW.md`.*
 
@@ -11,6 +11,7 @@ A short, scannable checklist for the Read-Only Auditor (`read-only-auditor`) and
 - **Shortcuts to `PASS`:** weakened tests, narrowed audit scope, suppressed missing sources, or rounded-up rubric scores.
 - **Broken headline-to-body coherence or uninspected visuals:** dangling connectors (`So`, `That's why`, `Because`) left behind after editing a headline/slogan, or issuing a final `PASS` on a post/slide/PDF without inspecting the rendered visual (`PNG`/`HTML`).
 - **Prompt-only security boundaries:** relying on "read-only" in a prompt instead of server-side permissions, least-privilege tokens, and disabled mutation/expose tools.
+- **Missing rollback or unenforced destructive-command guard:** handoffs missing an explicit `Undo / rollback` command or backup path, or relying on prompt text alone to block destructive commands (`rm -rf`, `git push --force`, `git reset --hard`, `git clean -fd`, direct push to `main`). Enforce real guards through shell/pre-commit hooks or server-side branch protection.
 - **EU AI Act red lines (where applicable):** workplace emotion recognition (Art. 5(1)(f)) or automated individual performance scoring (high-risk HR under Annex III(4)(b)).
 
 ## Look Closely

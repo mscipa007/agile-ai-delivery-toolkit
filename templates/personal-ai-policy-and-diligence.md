@@ -33,7 +33,8 @@ A practical, customizable template for Agile Leaders, Delivery Managers, consult
 - Never paste API keys, tokens, or passwords into any AI prompt or account (including approved corporate tools).
 - Never enter third-party personal data, confidential client contracts, proprietary code, or NDA-covered material into public or unapproved AI accounts.
 - Replace personal names with role labels (`Backend`, `QA`, `Design`) in meeting transcripts and use synthetic datasets for public demos or workshops.
-- Before adopting any new AI tool or MCP server, check four gates: (a) maintenance activity within the past 6 months, (b) open-source license including subfolder exceptions, (c) server-side or token-level read-only enforcement (never prompt-only), and (d) vendor data terms (DPA, EU zero data retention, no training on inputs).
+- Before adopting any new AI tool or MCP server, check four gates: (a) maintenance activity within the past 6 months, (b) open-source license including subfolder exceptions, dual/source-available boundaries (such as `Apache-2.0` vs. `BUSL-1.1` in CLI proxy packages), and missing `LICENSE` files (default *all rights reserved* — do not copy into commercial or OSS repos), (c) server-side or token-level read-only enforcement (never prompt-only), and (d) vendor data terms (DPA, EU zero data retention, no training on inputs).
+- **Supply-chain hygiene for skills and hooks:** avoid unreviewed global skill installers; prefer vendored, git-tracked, manually read skill files, and verify that shell hooks never capture or log raw `stdout`/`stderr` containing secrets, tokens, or confidential payloads.
 
 ## 3. Quality Control Standards (Deployment Diligence)
 - **Verify, Edit, then Trust:** No AI-assisted output is shared or published without manual human review and sign-off.

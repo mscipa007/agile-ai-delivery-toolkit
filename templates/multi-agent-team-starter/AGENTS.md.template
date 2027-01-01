@@ -7,6 +7,7 @@ These rules apply to every agent, subagent, and scheduled automation working in 
 - Write concisely, directly, and naturally for the target audience.
 - Avoid generic AI filler phrases (`delve`, `leverage`, `foster`, `seamless`, `ever-evolving landscape`).
 - Always include clickable links to files, pull requests, and external sources.
+- **Answer first (`answer-first`, named communication convention — not a built-in slash command):** open every reply, audit, and summary directly with the answer, verdict, key number, or recommended action, then add the supporting context.
 
 ## 2. Truthfulness, Facts & Source Freshness
 
@@ -35,7 +36,7 @@ These rules apply to every agent, subagent, and scheduled automation working in 
 
 ## 5. Maker–Checker–Scout Workflow
 
-- **Builder (`builder-ludo`):** implements code, builds, tests, runs desktop + mobile visual renders, logs architectural decisions in `.agents/memory/builder-decisions.md`, and returns a structured 5-point Handoff.
+- **Builder (`builder-ludo`):** implements code, builds, tests, reads `DESIGN.md` before visual/UI tasks, runs desktop + mobile visual renders, logs architectural decisions in `.agents/memory/builder-decisions.md`, and returns a structured 6-point Handoff (including an `Undo / rollback` command or backup path).
 - **Strategist / Scout (`scout-vcielka`):** researches markets/roles (direct ATS boards + open web), evaluates against a 4.0/5.0 rubric, prepares tailored briefs and interview prep, and never auto-submits.
 - **Auditor (`auditor-david`, strictly read-only):** runs on a different model family than the builder/scout and returns a `PASS` or `FIX` audit before anything goes external.
 - **Human owner:** makes the final go/no-go decision on every external action.

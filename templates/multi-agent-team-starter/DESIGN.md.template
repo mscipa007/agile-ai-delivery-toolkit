@@ -1,0 +1,66 @@
+# Design System Specification (DESIGN.md)
+
+Copy this template to your repository root as `DESIGN.md` alongside `AGENTS.md` and `REVIEW.md`. It acts as the single source of truth for visual tokens, typography, accessibility, and asset consistency so human contributors and AI agents stop inventing ad-hoc styles.
+
+> **Originality rule:** Define your own visual system from scratch. Never copy, clone, or prompt an agent to imitate third-party SaaS brand identities (such as Stripe, Linear, or Vercel), proprietary color palettes, or recognizable component chrome.
+
+## 1. Typography
+
+- **Display font (`--font-display`):** `'[Your Display Font]', system-ui, sans-serif` (weights: `[500, 700, 800]`)
+- **Body font (`--font-body`):** `'[Your Body Font]', system-ui, sans-serif` (weights: `[400, 500, 700]`)
+- **Loading strategy & fallback:** prefer self-hosted `.woff2` files for deterministic PDF/offline rendering and restricted CI sandboxes. Always terminate every font stack with `system-ui, sans-serif`.
+- **Type scale:** use fluid `clamp()` steps (for example `--text-xs` through `--text-hero`) with `line-height: 1.5–1.6` on body copy and `0.95–1.15` on display headings.
+- **Numeric alignment:** set `font-variant-numeric: tabular-nums` on KPIs, tables, metrics, and timelines.
+
+## 2. Color Tokens (WCAG AA Checked)
+
+Document both themes explicitly (fill in exact hex values from your stylesheet).
+
+| Token | Default Theme (`:root`) | Alternate Theme (`[data-theme=light]` / dark) |
+|---|---|---|
+| `--color-bg` | `#______` | `#______` |
+| `--color-surface` | `#______` | `#______` |
+| `--color-surface-2` | `#______` | `#______` |
+| `--color-text` | `#______` | `#______` |
+| `--color-muted` | `#______` | `#______` |
+| `--color-faint` | `#______` | `#______` |
+| `--color-primary` | `#______` | `#______` |
+| `--color-primary-hover` | `#______` | `#______` |
+| `--color-on-primary` | `#______` | `#______` |
+| `--color-line` | `rgba(..., .14)` | `rgba(..., .16)` |
+
+- **Semantic accents:** keep status colors (success/verified, warning, danger) separate from decorative branding so readers can scan state instantly. Document where each semantic color is permitted (for example, status pills or charts only).
+
+## 3. Spacing, Layout & Motion
+
+- **Spacing scale:** define a consistent base rhythm (`--space-1: 0.25rem` through `--space-32: 8rem`) and horizontal gutter (`clamp(1.25rem, 4vw, 3.5rem)`).
+- **Container & breakpoints:** max readable content width (for example `1280px–1360px`), prose width (`<= 65ch`), and named responsive breakpoints covering desktop (`1440 px`), tablet (`768–960 px`), and mobile (`390 px`).
+- **Radii & elevation:** keep 2–3 radius tokens (`sm`, `md`, `lg`) plus pill (`99px`) and avoid heavy drop shadows on dark backgrounds.
+- **Motion:** define one easing curve and wrap continuous animations and scroll reveals in `@media (prefers-reduced-motion: reduce)`.
+
+## 4. Accessibility & Editorial Conventions
+
+- **Contrast:** verify `WCAG AA` (`>= 4.5:1` for normal text, `>= 3:1` for large text and UI controls) in both themes.
+- **Touch targets:** interactive controls (buttons, tabs, mobile nav pills, verify links) must meet `min-height: 44px` on touch viewports.
+- **Keyboard & focus:** maintain a visible `:focus-visible` outline (`>= 2px`, offset `>= 2px`) and a skip link to `#main`.
+- **Headings:** choose one rule (recommended: no trailing periods on section, card, or slide headings) and enforce it consistently.
+- **Non-breaking spaces:** keep short units, article/clause numbers, and trailing link arrows attached (`10\u00a0min`, `Art.\u00a014`, `&#160;↗`).
+
+## 5. Social Cards, Diagrams & Print/PDF Extensions
+
+- **Reuse core tokens:** social cards (e.g., `1200×1200` or `1080×1350` at `2×`), SVG diagrams, and slide decks inherit your base canvas, typography, and accent rules instead of introducing unrelated templates.
+- **Document one-off overrides:** list any channel-specific color or badge rule explicitly so auditors know what is intentional versus drift.
+
+## 6. Verification & Language Hygiene
+
+- **No cliché AI styling:** avoid unrequested neon purple gradients, generic glowing borders, or filler stock icons.
+- **Language rules:** keep copy free of hype jargon (prefer plain terms like `concept-to-launch` or `concept to production`).
+- **Visual sign-off:** inspect rendered screenshots at desktop (`1440 px`) and mobile (`390 px`) plus any generated PDF pages before releasing or handing off to audit.
+
+## 7. Quick Pre-Audit Checklist
+
+- [ ] Both themes verified against `WCAG AA` contrast ratios (`>= 4.5:1` body, `>= 3:1` large text/UI).
+- [ ] Zero horizontal overflow or clipped navigation at `1440 px` and `390 px`.
+- [ ] Interactive controls meet `min-height: 44px` on touch viewports with visible `:focus-visible` states.
+- [ ] Headings follow the chosen period rule and short units use non-breaking spaces.
+- [ ] Social cards and diagrams reuse the core tokens above and contain no confidential data or copied brand chrome.

@@ -31,7 +31,8 @@ agile-ai-delivery-toolkit/
 │   ├── structured-prompt-canvas.md             # 9-field 3P prompt canvas, 4-step Action Sequencing, 2-turn Stress-Test & EU AI Act guardrails
 │   ├── agile-prompt-sandbox.md                 # 3 anonymized practice scenarios (Retro, Planning Second Opinion, Spot-the-Hallucination drill)
 │   ├── personal-ai-policy-and-diligence.md     # Personal AI Policy template, 3 Diligence pillars & 4 copy-ready Diligence Statements
-│   └── multi-agent-team-starter/               # 3-agent maker-checker-scout blueprint (AGENTS.md, Builder/Scout/Auditor templates, automations)
+│   └── multi-agent-team-starter/               # 3-agent maker-checker-scout blueprint (AGENTS.md, DESIGN.md, REVIEW.md, agents, automations)
+├── evals/                                      # 4 reproducible A/B eval cases (plain model vs. skill / REVIEW.md)
 ├── mcp-playbooks/
 │   ├── delivery-read-only.yaml                 # Least-privilege read-only JIRA + Confluence + GitHub MCP playbook
 │   ├── research-and-docs.yaml                  # Scoped research & documentation MCP playbook
@@ -57,7 +58,10 @@ Copy any folder from `skills/` into your project's skills directory (for example
 - Customizable Personal AI Policy & copy-ready Diligence Statements: [templates/personal-ai-policy-and-diligence.md](templates/personal-ai-policy-and-diligence.md)
 
 ### Setting up a 3-agent team (`templates/multi-agent-team-starter/`)
-Start with [templates/multi-agent-team-starter/README.md](templates/multi-agent-team-starter/README.md) to copy `AGENTS.md.template`, three role definitions (Builder, Strategist/Scout, Strictly Read-Only Auditor), and recurring automation prompts into your own repository in ~15 minutes.
+Start with [templates/multi-agent-team-starter/README.md](templates/multi-agent-team-starter/README.md) to copy `AGENTS.md.template`, `DESIGN.md.template`, `REVIEW.md.template`, three role definitions (Builder, Strategist/Scout, Strictly Read-Only Auditor), and recurring automation prompts into your own repository in ~15 minutes.
+
+### Running reproducible A/B evals (`evals/`)
+Use [evals/README.md](evals/README.md) to test whether `REVIEW.md` and skills actually catch real defects (numerical direction reversals, public client/PII leaks, dangling connectors, and prompt-only MCP traps) compared with a plain baseline model.
 
 ### Running the Monte Carlo + Second Opinion demo (Python 3, no dependencies)
 ```bash
@@ -78,9 +82,9 @@ The YAML templates in `mcp-playbooks/` follow a declarative MCP playbook pattern
 
 ## AI Diligence Statement
 
-In developing this repository, I collaborated with multi-model AI assistants (Google Gemini and Anthropic Claude) using separate creation and strictly read-only audit roles for scaffolding, documentation, and verification checks. All architectural decisions, domain guardrails, and test runs were executed and reviewed manually; no confidential employer data or third-party personal data was shared with AI tools. I maintain full responsibility for the content, accuracy, and licensing of this toolkit.
+In developing this repository, I collaborated with multi-model AI assistants (Google Gemini and Anthropic Claude) using separate creation and strictly read-only audit roles for scaffolding, documentation, and verification checks. All architectural decisions, domain guardrails, and test runs were executed and reviewed manually; no confidential employer data or third-party personal data was shared with AI tools. I maintain full responsibility for the content, accuracy, and licensing of this toolkit. On `2027-01-01`, all 6 skills in `skills/` passed a deterministic static scan with `NVIDIA/SkillSpector v2.14.0 --no-llm` (score `0/100 LOW`, `0` findings, `100.0%` file coverage; see [mcp-playbooks/SECURITY-CHECKLIST.md](mcp-playbooks/SECURITY-CHECKLIST.md)).
 
 ## License & Author
 
-MIT / Apache-2.0 compatible open templates.
+MIT License (see [LICENSE](LICENSE)).
 Maintained by **Marián Ščípa** — [marianscipa.me](https://marianscipa.me) · [LinkedIn](https://www.linkedin.com/in/marianscipa)
